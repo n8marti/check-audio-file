@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "check-audio-file"
+description = "check audio files for playback errors"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    "librosa",
+    "matplotlib",
+]
+requires-python = ">= 3.12"
+authors = [{name = "Nate Marti"}]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+
+
+[project.scripts]
+check-audio-file = "check_audio_file.main:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "check_audio_file.__version__"}
