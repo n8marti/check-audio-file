@@ -1,12 +1,12 @@
 import argparse
+import sys
+from pathlib import Path
+
 import librosa
 import matplotlib.pyplot as plt
 import soundfile
-import sys
 
-from pathlib import Path
-
-from . import __version__
+from . import EXTENSIONS, __version__
 
 
 def ensure_filetype(opt, path, filetype):
@@ -45,9 +45,8 @@ def is_clean(filepath):
     return True
 
 def list_audio_files(base_dir):
-    extensions = ("*.flac", "*.mp3", "*.ogg")
     audio_files = []
-    for ext in extensions:
+    for ext in EXTENSIONS:
         audio_files.extend([f for f in base_dir.rglob(ext)])
     return sorted(audio_files)
 
@@ -108,14 +107,18 @@ def show_waveform(filepath, split=False):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("-e", "--extensions", action="store_true", help="show valid file extensions")
     parser.add_argument("-i", "--info", action="store_true", help="show file metadata")
     parser.add_argument("-r", "--read", action="store_true", help="try simply reading the file")
-    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("-w", "--waveform", action="store_true", help="show file waveform")
-    parser.add_argument("PATH", type=Path, nargs="+", help="file or directory")
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument("PATH", type=Path, nargs="*", help="file(s) or directory(s)")
     args = parser.parse_args()
 
-    if args.info:
+    if args.extensions:
+        print(f"Valid extensions: {', '.join(EXTENSIONS)}")
+        sys.exit()
+    elif args.info:
         for f in args.PATH:
             ensure_filetype("--info", f, "file")
             show_info(f)
